@@ -13,6 +13,18 @@ tokens. Applying them to screens/components is handled by later work orders
 | [`blue-white-theme.css`](blue-white-theme.css) | CSS custom properties under `:root[data-theme="blue-white"]` for a GUI/web layer. |
 | [`../Project/src/LMS/theme/DesignTokens.java`](../Project/src/LMS/theme/DesignTokens.java) | Typed Java constants (`String` hex + `java.awt.Color`) plus a WCAG `contrastRatio()` helper. |
 
+### Global theme configuration (WO-02)
+
+| File | Purpose |
+|------|---------|
+| [`themes.json`](themes.json) | **Central theme registry** — lists available themes, names the `active`/`default`, points each at its token set. |
+| [`theme-config.css`](theme-config.css) | Global CSS entry point: imports each theme's variables and applies Blue &amp; White as the default. |
+| [`legacy-theme.css`](legacy-theme.css) | Neutral "Classic" theme so users can switch away from Blue &amp; White and back (AC-CTUTTB-002.3). |
+| [`../Project/src/LMS/theme/ThemeConfig.java`](../Project/src/LMS/theme/ThemeConfig.java) | Central Java config: available themes, active-theme selection (`setActive`), and role→color resolution. |
+
+Switch the whole app by changing `active` in `themes.json` (web: `data-theme` on the
+root; Java: `ThemeConfig.setActive("blue-white" | "legacy")`) — one place, every screen.
+
 Change a value in `design-tokens.json` and mirror it in the two derived files.
 Because every consumer references the same named token, a palette change
 propagates everywhere with no per-screen edits (**AC-CTUTTB-001.3**).
