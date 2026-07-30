@@ -1,0 +1,49 @@
+/*
+ * Global theme configuration — CSS entry point (Work Order WO-02)
+ * REQ-CTUTTB-001, REQ-CTUTTB-002
+ *
+ * This is the ONE central stylesheet a GUI/web layer loads. It:
+ *   1. registers every theme's variable block (via @import), and
+ *   2. makes the configured default theme (Blue & White) apply even before a
+ *      user has explicitly chosen one — by aliasing :root to the blue-white
+ *      tokens as a fallback.
+ *
+ * Runtime theme selection is done by setting the [data-theme] attribute on the
+ * document root (e.g. <html data-theme="blue-white"> or "legacy"). Because every
+ * screen reads var(--color-*), switching data-theme swaps the whole palette with
+ * no per-page edits (AC-CTUTTB-001.3) and reverts blue-white styling when another
+ * theme is chosen (AC-CTUTTB-002.3). No page reload is required (AC-CTUTTB-002.2).
+ *
+ * Token values live in the per-theme files; do not hardcode colors here.
+ */
+
+@import "blue-white-theme.css";
+@import "legacy-theme.css";
+
+/* Default theme fallback: when no [data-theme] is set, use Blue & White
+   (themes.json -> "default": "blue-white"). Keep in sync with themes.json. */
+:root {
+  --color-primary: #1565C0;
+  --color-primary-hover: #0D47A1;
+  --color-secondary: #1E88E5;
+  --color-accent: #2979FF;
+  --color-accent-surface: #64B5F6;
+  --color-background: #F4F8FC;
+  --color-surface: #FFFFFF;
+  --color-panel: #E6F0FB;
+  --color-border: #C4DAF0;
+  --color-focus-ring: #0D47A1;
+  --color-text: #0A2540;
+  --color-text-muted: #4A6076;
+  --color-text-on-primary: #FFFFFF;
+  --color-text-on-accent: #062B4A;
+  --color-success: #2E7D32;
+  --color-danger: #C62828;
+  --color-warning: #8A5A00;
+  --app-bg: var(--color-background);
+  --nav-bg: var(--color-primary);
+  --nav-fg: var(--color-text-on-primary);
+  --panel-bg: var(--color-panel);
+  --link-color: var(--color-primary);
+  --link-hover-color: var(--color-primary-hover);
+}

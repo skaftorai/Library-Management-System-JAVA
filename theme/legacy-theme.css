@@ -1,0 +1,37 @@
+/*
+ * Legacy ("Classic") theme — neutral variable block (Work Order WO-02)
+ *
+ * Retained so a user can switch AWAY from Blue & White and back
+ * (AC-CTUTTB-002.3). Selecting this theme (<html data-theme="legacy">) reverts
+ * all blue-white styling: the same token names are redefined with the
+ * application's prior neutral look, so no blue-white value leaks through.
+ *
+ * These are conservative, accessible neutrals; adjust to match the exact
+ * pre-existing palette if/when a GUI layer exists.
+ */
+
+:root[data-theme="legacy"] {
+  --color-primary: #37474F;
+  --color-primary-hover: #263238;
+  --color-secondary: #546E7A;
+  --color-accent: #00838F;
+  --color-accent-surface: #B2DFDB;
+  --color-background: #FAFAFA;
+  --color-surface: #FFFFFF;
+  --color-panel: #EEEEEE;
+  --color-border: #E0E0E0;
+  --color-focus-ring: #263238;
+  --color-text: #212121;
+  --color-text-muted: #616161;
+  --color-text-on-primary: #FFFFFF;
+  --color-text-on-accent: #06373C;
+  --color-success: #2E7D32;
+  --color-danger: #C62828;
+  --color-warning: #8A5A00;
+  --app-bg: var(--color-background);
+  --nav-bg: var(--color-primary);
+  --nav-fg: var(--color-text-on-primary);
+  --panel-bg: var(--color-panel);
+  --link-color: var(--color-primary);
+  --link-hover-color: var(--color-primary-hover);
+}
