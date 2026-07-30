@@ -1,0 +1,50 @@
+/*
+ * Blue & White theme — CSS custom properties (design tokens)
+ * Work Order WO-01 · REQ-CTUTTB-001, REQ-CTUTTB-002
+ *
+ * Derived from the single source of truth: theme/design-tokens.json
+ * (keep the two in sync when a value changes).
+ *
+ * Per the theme ADR, theming is driven by CSS custom properties selected by a
+ * [data-theme] attribute. A future GUI/web layer (WO-02+) applies the theme by
+ * setting  <html data-theme="blue-white">  and referencing var(--…) tokens
+ * instead of hardcoded colors (AC-CTUTTB-001.2). Because every screen reads the
+ * same variables, updating a value here re-themes the whole app with no
+ * per-page edits (AC-CTUTTB-001.3). Switching data-theme to another theme's
+ * block reverts all blue-white styling (AC-CTUTTB-002.3).
+ */
+
+:root[data-theme="blue-white"] {
+  /* Brand */
+  --color-primary: #1565C0;
+  --color-primary-hover: #0D47A1;
+  --color-secondary: #1E88E5;   /* UI accents / large text only */
+  --color-accent: #2979FF;      /* UI accents / large text only */
+  --color-accent-surface: #64B5F6;
+
+  /* Surfaces */
+  --color-background: #F4F8FC;
+  --color-surface: #FFFFFF;
+  --color-panel: #E6F0FB;
+  --color-border: #C4DAF0;      /* decorative divider */
+  --color-focus-ring: #0D47A1;  /* accessible focus indicator */
+
+  /* Text */
+  --color-text: #0A2540;
+  --color-text-muted: #4A6076;
+  --color-text-on-primary: #FFFFFF;
+  --color-text-on-accent: #062B4A;
+
+  /* Status */
+  --color-success: #2E7D32;
+  --color-danger: #C62828;
+  --color-warning: #8A5A00;
+
+  /* Semantic surface/nav aliases (AC-CTUTTB-001.1) */
+  --app-bg: var(--color-background);
+  --nav-bg: var(--color-primary);
+  --nav-fg: var(--color-text-on-primary);
+  --panel-bg: var(--color-panel);
+  --link-color: var(--color-primary);
+  --link-hover-color: var(--color-primary-hover);
+}
