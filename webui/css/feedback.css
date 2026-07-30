@@ -1,0 +1,87 @@
+/*
+ * Secondary states — alerts, modals, tooltips, empty states (WO-06)
+ * REQ-CTUTTB-001
+ *
+ * Sweeps the remaining UI states so no legacy colors leak through: every rule
+ * uses theme tokens (AC-CTUTTB-001.2) and re-styles on theme switch (AC-002.3).
+ */
+
+/* ---- Alerts --------------------------------------------------------- */
+.alert {
+  border: 1px solid var(--color-border);
+  border-left-width: 4px;
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: var(--color-panel);
+  color: var(--color-text);
+  margin-bottom: 12px;
+}
+.alert-info    { border-left-color: var(--color-primary); }
+.alert-success { border-left-color: var(--color-success); }
+.alert-danger  { border-left-color: var(--color-danger); }
+.alert-warning { border-left-color: var(--color-warning); }
+.alert .alert-title { font-weight: 700; margin: 0 0 2px; }
+
+/* ---- Modal / dialog ------------------------------------------------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-text) 45%, transparent);
+  display: grid;
+  place-items: center;
+}
+.modal {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--color-text) 22%, transparent);
+  width: min(440px, 92vw);
+  overflow: hidden;
+}
+.modal-header {
+  padding: 14px 18px;
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+  font-weight: 700;
+}
+.modal-body { padding: 18px; }
+.modal-footer {
+  padding: 12px 18px;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ---- Tooltip -------------------------------------------------------- */
+.tooltip { position: relative; display: inline-block; border-bottom: 1px dotted var(--color-text-muted); cursor: help; }
+.tooltip .tooltip-text {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-primary-hover);
+  color: var(--color-text-on-primary);
+  padding: 6px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  font-size: 0.82rem;
+  transition: opacity 0.12s ease;
+  z-index: 10;
+}
+.tooltip:hover .tooltip-text, .tooltip:focus-within .tooltip-text { visibility: visible; opacity: 1; }
+
+/* ---- Empty state ---------------------------------------------------- */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: 12px;
+}
+.empty-state .empty-icon { font-size: 2rem; margin-bottom: 8px; }
+.empty-state .empty-title { color: var(--color-text); font-weight: 700; margin-bottom: 4px; }

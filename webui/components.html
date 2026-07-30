@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="blue-white">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Components — Library Management System</title>
+  <link rel="stylesheet" href="../theme/theme-config.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <span class="brand">📚 Library Management System</span>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="index.html">Dashboard</a>
+        <a href="components.html" aria-current="page">Components</a>
+      </nav>
+      <span class="spacer"></span>
+      <label for="appearance" style="color: var(--nav-fg); font-size: 0.85rem;">Appearance</label>
+      <select id="appearance" class="appearance-select" aria-label="Appearance theme">
+        <option value="blue-white">Blue &amp; White</option>
+      </select>
+    </header>
+
+    <aside class="app-sidebar">
+      <div class="section-label">Library</div>
+      <nav aria-label="Sidebar">
+        <a href="index.html">Overview</a>
+        <a href="components.html" aria-current="page">Components</a>
+      </nav>
+    </aside>
+
+    <main class="app-main">
+      <h1 class="page-title">Shared components</h1>
+      <p style="color: var(--color-text-muted);">Every component below is styled only with theme tokens.</p>
+
+      <div class="card-grid" style="margin-bottom: 18px;">
+        <section class="card">
+          <h2 class="card-title">Buttons</h2>
+          <p class="card-subtitle">Primary, secondary, ghost, danger</p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-primary">Save</button>
+            <button class="btn btn-secondary">Cancel</button>
+            <button class="btn btn-ghost">Details</button>
+            <button class="btn btn-danger">Delete</button>
+            <button class="btn btn-primary" disabled>Disabled</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">Badges</h2>
+          <p class="card-subtitle">Status indicators</p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <span class="badge">Featured</span>
+            <span class="badge badge-success">Available</span>
+            <span class="badge badge-danger">On loan</span>
+            <span class="badge badge-muted">Archived</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">Form</h2>
+          <p class="card-subtitle">Inputs, select, textarea</p>
+          <div class="field">
+            <label for="title">Book title</label>
+            <input id="title" class="input" placeholder="e.g. Clean Code">
+          </div>
+          <div class="field">
+            <label for="subject">Subject</label>
+            <select id="subject" class="select">
+              <option>Programming</option>
+              <option>Design</option>
+            </select>
+          </div>
+          <button class="btn btn-primary">Add book</button>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2 class="card-title">Table</h2>
+        <p class="card-subtitle">Themed header + rows</p>
+        <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th>Title</th><th>Author</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>The Pragmatic Programmer</td><td>Hunt &amp; Thomas</td>
+              <td><span class="badge badge-success">Available</span></td>
+              <td><a href="#">Edit</a></td>
+            </tr>
+            <tr>
+              <td>Refactoring</td><td>Martin Fowler</td>
+              <td><span class="badge badge-danger">On loan</span></td>
+              <td><a href="#">Edit</a></td>
+            </tr>
+            <tr>
+              <td>Design Patterns</td><td>GoF</td>
+              <td><span class="badge badge-success">Available</span></td>
+              <td><a href="#">Edit</a></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>© Library Management System</span>
+      <span>·</span>
+      <a href="#">Help</a>
+    </footer>
+  </div>
+
+  <script src="js/theme-switcher.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="blue-white">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Members — Library Management System</title>
+  <link rel="stylesheet" href="../theme/theme-config.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/feedback.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <span class="brand">📚 Library Management System</span>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="index.html">Dashboard</a>
+        <a href="catalog.html">Catalog</a>
+        <a href="members.html" aria-current="page">Members</a>
+        <a href="components.html">Components</a>
+      </nav>
+      <span class="spacer"></span>
+      <label for="appearance" style="color: var(--nav-fg); font-size: 0.85rem;">Appearance</label>
+      <select id="appearance" class="appearance-select" aria-label="Appearance theme">
+        <option value="blue-white">Blue &amp; White</option>
+      </select>
+    </header>
+
+    <aside class="app-sidebar">
+      <div class="section-label">Library</div>
+      <nav aria-label="Sidebar">
+        <a href="index.html">Overview</a>
+        <a href="catalog.html">Books</a>
+        <a href="members.html" aria-current="page">Borrowers</a>
+      </nav>
+    </aside>
+
+    <main class="app-main">
+      <h1 class="page-title">Members</h1>
+
+      <div class="alert alert-info">
+        <p class="alert-title">Tip</p>
+        Register a borrower to issue books and manage hold requests.
+      </div>
+
+      <!-- Empty state (themed) -->
+      <div class="empty-state">
+        <div class="empty-icon">👥</div>
+        <div class="empty-title">No borrowers yet</div>
+        <p>When you register borrowers, they'll appear here.</p>
+        <button class="btn btn-primary" style="margin-top:10px;">Register borrower</button>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <span>© Library Management System</span><span>·</span><a href="#">Help</a>
+    </footer>
+  </div>
+
+  <script src="js/theme-switcher.js"></script>
+</body>
+</html>

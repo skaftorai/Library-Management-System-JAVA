@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="blue-white">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalog — Library Management System</title>
+  <link rel="stylesheet" href="../theme/theme-config.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/feedback.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <span class="brand">📚 Library Management System</span>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="index.html">Dashboard</a>
+        <a href="catalog.html" aria-current="page">Catalog</a>
+        <a href="members.html">Members</a>
+        <a href="components.html">Components</a>
+      </nav>
+      <span class="spacer"></span>
+      <label for="appearance" style="color: var(--nav-fg); font-size: 0.85rem;">Appearance</label>
+      <select id="appearance" class="appearance-select" aria-label="Appearance theme">
+        <option value="blue-white">Blue &amp; White</option>
+      </select>
+    </header>
+
+    <aside class="app-sidebar">
+      <div class="section-label">Library</div>
+      <nav aria-label="Sidebar">
+        <a href="index.html">Overview</a>
+        <a href="catalog.html" aria-current="page">Books</a>
+        <a href="members.html">Borrowers</a>
+      </nav>
+    </aside>
+
+    <main class="app-main">
+      <h1 class="page-title">Catalog</h1>
+
+      <div class="alert alert-success">
+        <p class="alert-title">Saved</p>
+        Book "Refactoring" was returned successfully.
+      </div>
+      <div class="alert alert-warning">
+        <p class="alert-title">Heads up</p>
+        2 books are overdue. <a href="#">Review loans</a>.
+      </div>
+
+      <section class="card">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+          <h2 class="card-title" style="margin:0;">Books</h2>
+          <span class="tooltip" tabindex="0">ⓘ
+            <span class="tooltip-text">Titles currently in the collection</span>
+          </span>
+          <span class="spacer" style="flex:1;"></span>
+          <button class="btn btn-primary" onclick="document.getElementById('addModal').style.display='grid'">Add book</button>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Title</th><th>Author</th><th>Subject</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Clean Code</td><td>Robert C. Martin</td><td>Programming</td><td><span class="badge badge-success">Available</span></td></tr>
+              <tr><td>The Mythical Man-Month</td><td>Fred Brooks</td><td>Management</td><td><span class="badge badge-danger">On loan</span></td></tr>
+              <tr><td>Introduction to Algorithms</td><td>CLRS</td><td>Programming</td><td><span class="badge badge-success">Available</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>© Library Management System</span><span>·</span><a href="#">Help</a>
+    </footer>
+  </div>
+
+  <!-- Modal (hidden by default) -->
+  <div class="modal-backdrop" id="addModal" style="display:none;">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+      <div class="modal-header" id="addTitle">Add a book</div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="m-title">Title</label>
+          <input id="m-title" class="input" placeholder="Book title">
+        </div>
+        <div class="field">
+          <label for="m-author">Author</label>
+          <input id="m-author" class="input" placeholder="Author name">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="document.getElementById('addModal').style.display='none'">Cancel</button>
+        <button class="btn btn-primary" onclick="document.getElementById('addModal').style.display='none'">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/theme-switcher.js"></script>
+</body>
+</html>
