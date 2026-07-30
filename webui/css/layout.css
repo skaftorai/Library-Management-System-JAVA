@@ -46,6 +46,9 @@ body {
   background: var(--nav-bg);
   color: var(--nav-fg);
   border-bottom: 1px solid var(--color-primary-hover);
+  /* Allow the flex/grid item to shrink below its content's min-width so inner
+     scroll containers (nav) constrain instead of overflowing the page. */
+  min-width: 0;
 }
 .app-header .brand {
   font-weight: 700;
@@ -110,6 +113,7 @@ body {
 .app-main {
   grid-area: main;
   padding: 24px;
+  min-width: 0; /* let inner scroll containers (.table-wrap) constrain width */
 }
 .page-title { margin: 0 0 16px; color: var(--color-text); }
 
@@ -147,4 +151,32 @@ body {
       "footer";
   }
   .app-sidebar { display: none; }
+
+  /* Header wraps to auto height and its nav scrolls, instead of overflowing
+     the page horizontally (WO-07 QA fix). */
+  .app-header {
+    height: auto;
+    min-height: 56px;
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    row-gap: 6px;
+  }
+  .app-header .brand {
+    font-size: 1rem;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* The select keeps its own aria-label, so the visible label text can go. */
+  .app-header label[for="appearance"] { display: none; }
+  .top-nav {
+    order: 3;
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .top-nav a { white-space: nowrap; }
+  .appearance-select { max-width: 46vw; }
 }

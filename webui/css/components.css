@@ -111,6 +111,9 @@ a:focus-visible {
 }
 
 /* ---- Tables --------------------------------------------------------- */
+/* Wrap tables so wide content scrolls within its container on small screens
+   instead of forcing the whole page to scroll horizontally (WO-07 QA fix). */
+.table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .table { width: 100%; border-collapse: collapse; background: var(--color-surface); }
 .table thead th {
   text-align: left;
