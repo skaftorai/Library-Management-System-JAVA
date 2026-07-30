@@ -1,0 +1,72 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "name": "Blue & White",
+  "id": "blue-white",
+  "version": "1.0.0",
+  "description": "Canonical blue-and-white design-token definitions for the Library Management System theme. This file is the single source of truth: the CSS custom properties (theme/blue-white-theme.css) and the typed Java constants (Project/src/LMS/theme/DesignTokens.java) are derived from the same values. Update a value here and mirror it in the derived files so the palette changes in one place (AC-CTUTTB-001.3).",
+  "meta": {
+    "workOrder": "WO-01",
+    "requirements": ["REQ-CTUTTB-001", "REQ-CTUTTB-002"],
+    "contrastReference": "WCAG 2.1 relative-luminance contrast ratios. AA body text >= 4.5:1, AA large/UI >= 3:1, AAA >= 7:1.",
+    "note": "The repository is a console-based Java application; these tokens define the palette so a future GUI/web layer (WO-02+) can consume them without introducing hardcoded colors."
+  },
+  "color": {
+    "palette": {
+      "blue-900": { "value": "#0A2540", "type": "color", "description": "Deepest navy. Primary text on light surfaces." },
+      "blue-800": { "value": "#0D47A1", "type": "color", "description": "Primary hover/active, focus ring, high-emphasis links." },
+      "blue-700": { "value": "#1565C0", "type": "color", "description": "Primary brand blue." },
+      "blue-600": { "value": "#1E88E5", "type": "color", "description": "Secondary blue (UI accents / large text only)." },
+      "blue-500": { "value": "#2979FF", "type": "color", "description": "Accent blue (UI accents / large text only)." },
+      "blue-300": { "value": "#64B5F6", "type": "color", "description": "Accent surface (e.g. badge background)." },
+      "blue-100": { "value": "#E6F0FB", "type": "color", "description": "Elevated panel / raised surface tint." },
+      "blue-050": { "value": "#F4F8FC", "type": "color", "description": "App background (blue-tinted white)." },
+      "blue-outline": { "value": "#C4DAF0", "type": "color", "description": "Decorative divider/border (non-essential; not a sole control indicator)." },
+      "white": { "value": "#FFFFFF", "type": "color", "description": "Base surface white." },
+      "slate-600": { "value": "#4A6076", "type": "color", "description": "Muted/secondary text." },
+      "green-700": { "value": "#2E7D32", "type": "color", "description": "Success." },
+      "red-700": { "value": "#C62828", "type": "color", "description": "Danger/error." },
+      "amber-800": { "value": "#8A5A00", "type": "color", "description": "Warning text." }
+    },
+    "role": {
+      "primary": { "value": "{color.palette.blue-700}", "hex": "#1565C0" },
+      "primary-hover": { "value": "{color.palette.blue-800}", "hex": "#0D47A1" },
+      "secondary": { "value": "{color.palette.blue-600}", "hex": "#1E88E5" },
+      "accent": { "value": "{color.palette.blue-500}", "hex": "#2979FF" },
+      "accent-surface": { "value": "{color.palette.blue-300}", "hex": "#64B5F6" },
+      "background": { "value": "{color.palette.blue-050}", "hex": "#F4F8FC" },
+      "surface": { "value": "{color.palette.white}", "hex": "#FFFFFF" },
+      "panel": { "value": "{color.palette.blue-100}", "hex": "#E6F0FB" },
+      "border": { "value": "{color.palette.blue-outline}", "hex": "#C4DAF0" },
+      "focus-ring": { "value": "{color.palette.blue-800}", "hex": "#0D47A1" },
+      "text": { "value": "{color.palette.blue-900}", "hex": "#0A2540" },
+      "text-muted": { "value": "{color.palette.slate-600}", "hex": "#4A6076" },
+      "text-on-primary": { "value": "{color.palette.white}", "hex": "#FFFFFF" },
+      "text-on-accent": { "value": "#062B4A", "hex": "#062B4A" },
+      "success": { "value": "{color.palette.green-700}", "hex": "#2E7D32" },
+      "danger": { "value": "{color.palette.red-700}", "hex": "#C62828" },
+      "warning": { "value": "{color.palette.amber-800}", "hex": "#8A5A00" }
+    }
+  },
+  "contrast": {
+    "reference": "Foreground ON background => measured WCAG 2.1 ratio and grade.",
+    "pairs": [
+      { "fg": "text #0A2540", "bg": "surface #FFFFFF", "ratio": 15.54, "grade": "AAA" },
+      { "fg": "text #0A2540", "bg": "background #F4F8FC", "ratio": 14.56, "grade": "AAA" },
+      { "fg": "text #0A2540", "bg": "panel #E6F0FB", "ratio": 13.48, "grade": "AAA" },
+      { "fg": "text-muted #4A6076", "bg": "surface #FFFFFF", "ratio": 6.51, "grade": "AA" },
+      { "fg": "text-muted #4A6076", "bg": "background #F4F8FC", "ratio": 6.10, "grade": "AA" },
+      { "fg": "text-on-primary #FFFFFF", "bg": "primary #1565C0", "ratio": 5.75, "grade": "AA" },
+      { "fg": "text-on-primary #FFFFFF", "bg": "primary-hover #0D47A1", "ratio": 8.63, "grade": "AAA" },
+      { "fg": "primary #1565C0 (link)", "bg": "surface #FFFFFF", "ratio": 5.75, "grade": "AA" },
+      { "fg": "primary-hover #0D47A1 (link)", "bg": "surface #FFFFFF", "ratio": 8.63, "grade": "AAA" },
+      { "fg": "secondary #1E88E5", "bg": "surface #FFFFFF", "ratio": 3.68, "grade": "AA-large/UI" },
+      { "fg": "accent #2979FF", "bg": "surface #FFFFFF", "ratio": 3.98, "grade": "AA-large/UI" },
+      { "fg": "text-on-accent #062B4A", "bg": "accent-surface #64B5F6", "ratio": 6.53, "grade": "AA" },
+      { "fg": "focus-ring #0D47A1", "bg": "surface #FFFFFF", "ratio": 8.63, "grade": "AA-UI (non-text)" },
+      { "fg": "success #2E7D32", "bg": "surface #FFFFFF", "ratio": 5.13, "grade": "AA" },
+      { "fg": "danger #C62828", "bg": "surface #FFFFFF", "ratio": 5.62, "grade": "AA" },
+      { "fg": "warning #8A5A00", "bg": "surface #FFFFFF", "ratio": 5.93, "grade": "AA" },
+      { "fg": "border #C4DAF0 (decorative)", "bg": "surface #FFFFFF", "ratio": 1.44, "grade": "decorative-only" }
+    ]
+  }
+}
