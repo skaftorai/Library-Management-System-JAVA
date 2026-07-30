@@ -1,0 +1,150 @@
+/*
+ * Core layout shell — nav, header, sidebar, footer (Work Order WO-03)
+ * REQ-CTUTTB-001
+ *
+ * Every color below is a theme token (var(--color-*)) from the central theme
+ * config — no hardcoded colors (AC-CTUTTB-001.2). Backgrounds, panels and
+ * navigation render from the blue-white palette (AC-CTUTTB-001.1). Because the
+ * tokens come from theme-config.css, switching [data-theme] restyles the whole
+ * shell with no per-page edits (AC-CTUTTB-001.3 / 002.3).
+ */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--color-text);
+  background: var(--app-bg);
+  line-height: 1.5;
+}
+
+/* App grid: header on top, sidebar + main below, footer at the bottom. */
+.app-shell {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+  min-height: 100vh;
+}
+
+/* Header */
+.app-header {
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 20px;
+  height: 60px;
+  background: var(--nav-bg);
+  color: var(--nav-fg);
+  border-bottom: 1px solid var(--color-primary-hover);
+}
+.app-header .brand {
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.app-header .spacer { flex: 1; }
+
+/* Top navigation (inside header) */
+.top-nav {
+  display: flex;
+  gap: 4px;
+}
+.top-nav a {
+  color: var(--nav-fg);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  opacity: 0.92;
+}
+.top-nav a:hover { background: var(--color-primary-hover); opacity: 1; }
+.top-nav a[aria-current="page"] {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  opacity: 1;
+}
+
+/* Sidebar */
+.app-sidebar {
+  grid-area: sidebar;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  padding: 16px 12px;
+}
+.app-sidebar .section-label {
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.6px;
+  color: var(--color-text-muted);
+  margin: 16px 8px 6px;
+}
+.app-sidebar nav { display: flex; flex-direction: column; gap: 2px; }
+.app-sidebar nav a {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+.app-sidebar nav a:hover { background: var(--color-panel); }
+.app-sidebar nav a[aria-current="page"] {
+  background: var(--color-panel);
+  color: var(--color-primary-hover);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--color-primary);
+}
+
+/* Main content area */
+.app-main {
+  grid-area: main;
+  padding: 24px;
+}
+.page-title { margin: 0 0 16px; color: var(--color-text); }
+
+/* Footer */
+.app-footer {
+  grid-area: footer;
+  padding: 14px 20px;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.app-footer a { color: var(--link-color); }
+.app-footer a:hover { color: var(--link-hover-color); }
+
+/* Accessible focus indicator for shell controls */
+.app-header a:focus-visible,
+.app-sidebar a:focus-visible,
+.app-footer a:focus-visible,
+.appearance-select:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Responsive: collapse sidebar under the header on narrow viewports */
+@media (max-width: 720px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "main"
+      "footer";
+  }
+  .app-sidebar { display: none; }
+}
