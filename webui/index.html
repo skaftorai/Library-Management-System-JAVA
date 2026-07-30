@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="blue-white">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System — Blue &amp; White</title>
+  <!-- Central theme config (tokens + default theme) then the layout shell. -->
+  <link rel="stylesheet" href="../theme/theme-config.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <!--
+    Core layout shell (WO-03): header + top nav, sidebar, main, footer.
+    All chrome renders from theme tokens (AC-CTUTTB-001.1). The Appearance
+    control in the header lets a user pick "Blue & White" (AC-CTUTTB-002.1)
+    and applies it live (AC-CTUTTB-002.2).
+  -->
+  <div class="app-shell">
+    <header class="app-header">
+      <span class="brand">📚 Library Management System</span>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="index.html" aria-current="page">Dashboard</a>
+        <a href="catalog.html">Catalog</a>
+        <a href="members.html">Members</a>
+      </nav>
+      <span class="spacer"></span>
+      <label for="appearance" style="color: var(--nav-fg); font-size: 0.85rem;">Appearance</label>
+      <select id="appearance" class="appearance-select" aria-label="Appearance theme">
+        <option value="blue-white">Blue &amp; White</option>
+      </select>
+    </header>
+
+    <aside class="app-sidebar">
+      <div class="section-label">Manage</div>
+      <nav aria-label="Sidebar">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="catalog.html">Books</a>
+        <a href="members.html">Borrowers</a>
+        <a href="#">Loans</a>
+        <a href="#">Hold requests</a>
+      </nav>
+      <div class="section-label">Settings</div>
+      <nav aria-label="Settings">
+        <a href="#">Appearance</a>
+        <a href="#">Staff</a>
+      </nav>
+    </aside>
+
+    <main class="app-main">
+      <h1 class="page-title">Dashboard</h1>
+      <p style="color: var(--color-text-muted); max-width: 60ch;">
+        This reference shell demonstrates the Blue &amp; White theme applied to the
+        core layout: header, primary navigation, sidebar, main region and footer —
+        each styled entirely from theme tokens. Use the Appearance control to switch
+        themes live; every region re-styles with no page reload.
+      </p>
+    </main>
+
+    <footer class="app-footer">
+      <span>© Library Management System</span>
+      <span>·</span>
+      <a href="#">Help</a>
+      <a href="#">About</a>
+    </footer>
+  </div>
+
+  <script src="js/theme-switcher.js"></script>
+</body>
+</html>

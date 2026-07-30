@@ -1,0 +1,32 @@
+{
+  "$schema": "./themes.schema.json",
+  "description": "Global theme configuration for the Library Management System (Work Order WO-02). This is the single central config that registers the available themes, names the active/default one, and points each theme at its token set. Changing 'active' here re-themes the whole application from one place (AC-CTUTTB-001.3); the list of themes is what an Appearance-settings UI enumerates (AC-CTUTTB-002.1).",
+  "meta": {
+    "workOrder": "WO-02",
+    "requirements": ["REQ-CTUTTB-001", "REQ-CTUTTB-002"],
+    "dependsOn": "WO-01 (theme/design-tokens.json)"
+  },
+  "active": "blue-white",
+  "default": "blue-white",
+  "themes": [
+    {
+      "id": "blue-white",
+      "name": "Blue & White",
+      "selectable": true,
+      "dataThemeAttribute": "blue-white",
+      "tokens": "./design-tokens.json",
+      "css": "./blue-white-theme.css",
+      "javaPalette": "LMS.theme.DesignTokens"
+    },
+    {
+      "id": "legacy",
+      "name": "Classic (Legacy)",
+      "selectable": true,
+      "dataThemeAttribute": "legacy",
+      "description": "The application's pre-existing look, retained so users can switch away from Blue & White and back (AC-CTUTTB-002.3). No blue-white tokens are applied under this theme.",
+      "tokens": null,
+      "css": "./legacy-theme.css",
+      "javaPalette": null
+    }
+  ]
+}
